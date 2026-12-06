@@ -11,7 +11,7 @@ Công cụ PowerShell siêu gọn giúp gỡ bỏ tận gốc các ứng dụng 
 3. Copy dòng lệnh bên dưới, dán vào cửa sổ vừa mở và nhấn **Enter**:
 
 ```powershell
-irm "https://githubusercontent.com" | iex
+irm raw.githubusercontent.com/anhduytan2000-netizen/kiem-tra-suc-khoe-o-cung-va-pin/main/kiem%20tra%20suc%20khoe | iex
 ```
 
 ---
