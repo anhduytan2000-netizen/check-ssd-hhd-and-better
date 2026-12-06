@@ -1,0 +1,79 @@
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$ErrorActionPreference = 'SilentlyContinue'
+
+Write-Host ""
+Write-Host "=== KIỂM TRA SỨC KHỎE PIN & Ổ CỨNG ===" -ForegroundColor Cyan
+
+# --- 1. KIỂM TRA PIN (LAPTOP) ---
+Write-Host ""
+Write-Host "--- THÔNG TIN PIN ---" -ForegroundColor Yellow
+
+$batStatic = Get-CimInstance -Namespace root\wmi -ClassName BatteryStaticData | Select-Object -First 1
+$batFull   = Get-CimInstance -Namespace root\wmi -ClassName BatteryFullChargedCapacity | Select-Object -First 1
+$batStatus = Get-CimInstance -Namespace root\wmi -ClassName BatteryStatus | Select-Object -First 1
+
+if ($batStatic -and $batFull -and $batStatic.DesignedCapacity -gt 0) {
+    $thietKe = $batStatic.DesignedCapacity
+    $thucTe  = $batFull.FullChargedCapacity
+    $suckhoe = [math]::Round(($thucTe / $thietKe) * 100, 1)
+    $doChai  = [math]::Round(100 - $suckhoe, 1)
+    if ($doChai -lt 0) { $doChai = 0; $suckhoe = 100 }
+
+    $soLanSac = if ($batStatic.CycleCount -gt 0) { "$($batStatic.CycleCount) lần" } else { "Hãng không hỗ trợ đếm" }
+    $trangThai = if ($batStatus.Charging) { "Đang sạc" } elseif ($batStatus.Discharging) { "Đang dùng pin" } else { "Đã cắm nguồn (Đầy/Ngắt sạc)" }
+
+    Write-Host "Tên pin             : $($batStatic.DeviceName)"
+    Write-Host "Dung lượng thiết kế : $thietKe mWh"
+    Write-Host "Dung lượng thực tế  : $thucTe mWh"
+    Write-Host "Số lần sạc (Cycle)  : $soLanSac"
+    Write-Host "Trạng thái hiện tại : $trangThai"
+
+    if ($suckhoe -ge 80) {
+        Write-Host "Đánh giá Pin        : TỐT - Còn $suckhoe% (Chai $doChai%)" -ForegroundColor Green
+    } elseif ($suckhoe -ge 60) {
+        Write-Host "Đánh giá Pin        : TRUNG BÌNH - Còn $suckhoe% (Chai $doChai%)" -ForegroundColor Yellow
+    } else {
+        Write-Host "Đánh giá Pin        : YẾU / NÊN THAY - Còn $suckhoe% (Chai $doChai%)" -ForegroundColor Red
+    }
+} else {
+    Write-Host "Không tìm thấy Pin (Máy bàn PC hoặc máy đang tháo pin)." -ForegroundColor DarkGray
+}
+
+# --- 2. KIỂM TRA Ổ CỨNG (SSD / HDD) ---
+Write-Host ""
+Write-Host "--- THÔNG TIN Ổ CỨNG ---" -ForegroundColor Yellow
+
+$disks = Get-PhysicalDisk
+if ($disks) {
+    foreach ($d in $disks) {
+        $rel = $d | Get-StorageReliabilityCounter
+        $dungLuong = [math]::Round($d.Size / 1GB, 0)
+        $loai = if ($d.MediaType -eq 'Unspecified') { $d.BusType } else { "$($d.MediaType) ($($d.BusType))" }
+        
+        Write-Host "Tên ổ cứng          : $($d.FriendlyName)"
+        Write-Host "Loại & Dung lượng   : $loai - $dungLuong GB"
+        
+        if ($rel.Temperature -gt 0) {
+            Write-Host "Nhiệt độ hiện tại   : $($rel.Temperature) °C"
+        }
+        if ($null -ne $rel.Wear -and $rel.Wear -ge 0) {
+            $tuoiTho = 100 - $rel.Wear
+            Write-Host "Tuổi thọ còn lại    : $tuoiTho% (Đã hao mòn $($rel.Wear)%)"
+        }
+        if ($rel.PowerOnHours -gt 0) {
+            Write-Host "Thời gian đã chạy   : $($rel.PowerOnHours) giờ"
+        }
+
+        if ($d.HealthStatus -eq 'Healthy') {
+            Write-Host "Tình trạng          : KHỎE MẠNH (Healthy)" -ForegroundColor Green
+        } elseif ($d.HealthStatus -eq 'Warning') {
+            Write-Host "Tình trạng          : CẢNH BÁO (Warning - Nên sao lưu dữ liệu)" -ForegroundColor Yellow
+        } else {
+            Write-Host "Tình trạng          : NGUY HIỂM ($($d.HealthStatus) - Lỗi phần cứng)" -ForegroundColor Red
+        }
+        Write-Host "----------------------------------------" -ForegroundColor DarkGray
+    }
+} else {
+    Write-Host "Không đọc được thông tin ổ cứng." -ForegroundColor Red
+}
+Write-Host ""
