@@ -28,4 +28,5 @@ irm raw.githubusercontent.com/anhduytan2000-netizen/kiem-tra-suc-khoe-o-cung-va-
 
 * **Bắt buộc chạy bằng quyền Admin:** Nếu mở Terminal thường, công cụ sẽ tự dừng lại để tránh lỗi thiếu quyền hệ thống.
 * **Khôi phục dễ dàng:** Một số tiện ích như *Snipping Tool* (chụp màn hình), *Sticky Notes* (Ghi chú), *Alarms* (Báo thức) hay *OneNote* cũng nằm trong danh sách dọn dẹp. Nếu cần dùng lại, bạn chỉ việc mở **Microsoft Store** và tải về bình thường.
-* **An toàn 100%:** Toàn bộ mã nguồn công khai tại tệp [`apprac`](https://github.com), chỉ dùng lệnh gốc của Microsoft, không chỉnh sửa Registry và không thu thập dữ liệu.
+* **An toàn 100%:** Toàn bộ mã nguồn công khai tại tệp , chỉ dùng lệnh gốc của Microsoft, không chỉnh sửa Registry và không thu thập dữ liệu.
+* Phải rút pin và rút cắm sạc trừ máy tính bàn (pc)
