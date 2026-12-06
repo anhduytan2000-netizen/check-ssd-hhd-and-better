@@ -38,7 +38,7 @@ irm raw.githubusercontent.com/anhduytan2000-netizen/kiem-tra-suc-khoe-o-cung-va-
 
 ## ⚠️ Các lưu ý quan trọng
 
-* **Rút sạc và gắn pin trước khi đo:** Khi cắm sạc (đặc biệt lúc pin đầy hoặc bật tính năng giới hạn sạc 80%), mạch quản lý pin thường giữ nguyên mức điện áp khiến Windows chưa cập nhật ngay dung lượng thực tế. Rút sạc khoảng 1–2 phút trước khi chạy lệnh sẽ cho ra kết quả chuẩn nhất.
+* **Rút sạc và gắn pin trước khi đo:** Khi cắm sạc (đặc biệt lúc pin đầy hoặc bật tính năng giới hạn sạc 80%), mạch quản lý pin thường giữ nguyên mức điện áp khiến Windows chưa cập nhật ngay dung lượng thực tế. Rút sạc khoảng 1–2 phút trước khi chạy lệnh sẽ cho ra kết quả chuẩn nhất(trừ máy tính bàn(pc))
 * **Nên chạy bằng quyền Administrator:** Nếu mở PowerShell quyền thường, Windows vẫn cho xem thông tin Pin nhưng sẽ **ẩn mất Nhiệt độ, Tuổi thọ (%) và Số giờ chạy của ổ cứng** vì lý do bảo vệ phần cứng.
 * **Số lần sạc phụ thuộc vào hãng laptop:** Một số dòng laptop (như Dell, HP, Lenovo đời cũ) khóa bộ đếm chu kỳ sạc trong chip pin nên kết quả sẽ báo *"Hãng không hỗ trợ đếm"* — đây là đặc điểm bình thường của phần cứng chứ không phải lỗi.
 * **Tuổi thọ (%) trên ổ cứng cũ:** Các ổ SSD NVMe đời mới luôn hiển thị đầy đủ % tuổi thọ còn lại, nhưng một số ổ SSD SATA giá rẻ hoặc ổ cứng cơ (HDD) không xuất chỉ số này nên dòng tuổi thọ sẽ tự động ẩn đi.
